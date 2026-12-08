@@ -251,8 +251,9 @@
             <div class="stats-grid">
                 <div class="market-card">
                     <div class="card-title">Пользователи на сайте</div>
-                    <!-- Было захардкожено "Online: 1". Честный прочерк, пока на сервере
-                         нет эндпоинта /api/online (готовый код — в отчёте). -->
+                    <!-- Было захардкожено "Online: 1". Теперь цифру мгновенно обновляет
+                         online.js (SSE, /api/online/stream). Пока на сервере нет этого
+                         эндпоинта, честно виден прочерк. Готовый код бекенда — в ONLINE_COUNTER.md. -->
                     <div class="card-value" id="admin-online-counter" style="color: #10b981;">—</div>
                 </div>
                 <div class="market-card">
@@ -373,5 +374,7 @@
             location.reload();
         }
     </script>
+    <!-- Онлайн-счётчик: мгновенно обновляет #admin-online-counter при входе/выходе посетителей -->
+    <script src="../online.js"></script>
 </body>
 </html>
